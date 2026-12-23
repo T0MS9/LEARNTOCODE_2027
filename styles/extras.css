@@ -1,0 +1,160 @@
+/* Script Compiled & Made by T0MS */
+/* Extras: carregar DEPOIS do styles.css (usa as mesmas variáveis de cor) */
+
+/* ---------- Entrada da página, em cascata ---------- */
+/* "backwards" para não estragar o hover depois de a animação acabar */
+.profile-header, .bio-section, .creative-grid > *, .social-stack > *, .portal-footer {
+    animation: riseIn 0.6s ease-out backwards;
+}
+.bio-section { animation-delay: 0.1s; }
+.creative-grid > :nth-child(1) { animation-delay: 0.2s; }
+.creative-grid > :nth-child(2) { animation-delay: 0.27s; }
+.creative-grid > :nth-child(3) { animation-delay: 0.34s; }
+.creative-grid > :nth-child(4) { animation-delay: 0.41s; }
+.social-stack > :nth-child(1) { animation-delay: 0.48s; }
+.social-stack > :nth-child(2) { animation-delay: 0.55s; }
+.social-stack > :nth-child(3) { animation-delay: 0.62s; }
+.social-stack > :nth-child(4) { animation-delay: 0.69s; }
+.social-stack > :nth-child(5) { animation-delay: 0.76s; }
+.portal-footer { animation-delay: 0.85s; }
+
+@keyframes riseIn {
+    from { opacity: 0; translate: 0 18px; }
+}
+
+/* ---------- Brilho que atravessa os cartões no hover ---------- */
+.goth-card::after, .goth-row::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(91, 245, 137, 0.22), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+.goth-card:hover::after, .goth-row:hover::after {
+    left: 130%;
+    transition: left 0.6s ease;
+}
+
+/* ---------- Aura do avatar ---------- */
+.avatar-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 28px;
+    border: 2px solid var(--neon-purple);
+    animation: aura 2.5s ease-out infinite;
+}
+@keyframes aura {
+    from { opacity: 0.9; transform: scale(0.95); }
+    to   { opacity: 0; transform: scale(1.18); }
+}
+
+/* ---------- Corações e estrelas a subir no fundo ---------- */
+.night-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+.night-sky span {
+    position: absolute;
+    bottom: -30px;
+    left: var(--x);
+    color: var(--c, var(--neon-green));
+    font-size: var(--s, 14px);
+    text-shadow: 0 0 10px currentColor;
+    opacity: 0;
+    animation: drift var(--t, 12s) linear var(--d, 0s) infinite;
+}
+@keyframes drift {
+    10%, 80% { opacity: 0.7; }
+    to { transform: translate(30px, -110vh) rotate(200deg); }
+}
+
+/* ---------- Subcategoria YouTube ---------- */
+.yt-group summary { cursor: pointer; list-style: none; }
+.yt-group summary::-webkit-details-marker { display: none; }
+.yt-group summary:focus-visible { outline: 2px solid var(--neon-green); outline-offset: 3px; }
+.yt-group[open] .row-chevron { transform: rotate(180deg); }
+.row-chevron { color: var(--neon-green); transition: transform 0.3s; z-index: 2; }
+
+.yt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 0 18px;
+    padding-left: 12px;
+    border-left: 2px dashed var(--neon-purple);
+}
+.yt-group[open] .yt-list a { animation: slideIn 0.35s ease-out backwards; }
+.yt-group[open] .yt-list a:nth-child(2) { animation-delay: 0.1s; }
+@keyframes slideIn {
+    from { opacity: 0; translate: -16px 0; }
+}
+
+/* ---------- Botão Bizzi fofinho ---------- */
+.bizzi-cute {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    background: #160410;
+    border: 2px solid #ff007f;
+    outline: 2px dashed rgba(255, 0, 127, 0.55);   /* "costura" */
+    outline-offset: 5px;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 0 18px rgba(255, 0, 127, 0.4), inset 0 0 18px rgba(255, 0, 127, 0.25);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.6), box-shadow 0.3s;
+}
+.bizzi-cute:hover, .bizzi-cute:focus-visible {
+    transform: scale(1.07) rotate(-2deg);
+    box-shadow: 0 0 32px rgba(255, 0, 127, 0.8), inset 0 0 22px rgba(255, 0, 127, 0.4);
+}
+.bizzi-heart {
+    color: #ff007f;
+    font-size: 1.6rem;
+    filter: drop-shadow(0 0 6px #ff007f);
+    animation: heartbeat 1.3s ease-in-out infinite;
+}
+@keyframes heartbeat {
+    15%, 45% { transform: scale(1.3); }
+    30%, 60% { transform: scale(1); }
+}
+.bizzi-words { display: flex; flex-direction: column; text-align: left; }
+.bizzi-words strong { font-family: var(--font-title); font-size: 1.3rem; }
+.bizzi-words small { font-weight: 700; color: #ff007f; }
+.bizzi-bow {
+    position: absolute;
+    top: -18px; right: -6px;
+    font-size: 1.5rem;
+    animation: bowWiggle 2s ease-in-out infinite alternate;
+}
+@keyframes bowWiggle {
+    from { transform: rotate(5deg); }
+    to   { transform: rotate(28deg); }
+}
+.bizzi-love {
+    position: absolute;
+    bottom: 60%; left: var(--x);
+    color: #ff007f;
+    opacity: 0;
+    pointer-events: none;
+}
+.bizzi-cute:hover .bizzi-love, .bizzi-cute:focus-visible .bizzi-love {
+    animation: loveUp 1.1s ease-out var(--d, 0s) infinite;
+}
+@keyframes loveUp {
+    20% { opacity: 1; }
+    to  { opacity: 0; transform: translateY(-55px) scale(1.4) rotate(15deg); }
+}
+
+/* ---------- Quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .night-sky { display: none; }
+}
