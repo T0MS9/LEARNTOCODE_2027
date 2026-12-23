@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Idea Generator | Learn to Code</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/styles.css">
+  <link rel="stylesheet" href="../../styles/header.css">
+  <link rel="stylesheet" href="../../styles/ideas.css">
+  <script src="../../js/theme.js"></script>
+  <script src="../../js/header.js" defer></script>
+  <script src="../../js/dust-footer.js" defer></script>
+  <script src="../../js/randomideagenerator.js" defer></script>
+</head>
+<body>
+  <main class="hero ideas">
+    <h1 class="page-title">Random Idea Generator</h1>
+    <details class="card" id="keyBox">
+      <summary>Gemini API key</summary>
+      <p>Create a free key in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It stays in this browser. Do not send private information: on the free tier Google may use it.</p>
+      <div class="row"><input type="password" id="key" autocomplete="off" aria-label="Gemini API key"><button type="button" id="saveKey">Save key</button><button type="button" id="forgetKey">Forget key</button></div>
+    </details>
+    <form class="card" id="form">
+      <label for="idea">Your idea</label>
+      <textarea id="idea" rows="3" maxlength="500" required placeholder="A ghost that spits ice"></textarea>
+      <div class="row">
+        <label>Type <select id="type"><option>Enemy</option><option>Character</option><option>Boss</option><option>Item</option><option>Game mechanic</option><option>Anything</option></select></label>
+        <button id="generate">Generate</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <div id="result" aria-live="polite"></div>
+    <details class="card"><summary>Saved ideas</summary><div id="saved"></div></details>
+  </main>
+  <footer class="site-footer">
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <p class="footer-brand">Learn to Code</p>
+    <nav aria-label="Footer">
+      <a href="https://t0msraveyard.neocities.org/">Personal website</a>
+      <a href="https://github.com/T0MS9/LEARNTOCODE">GitHub repository</a>
+    </nav>
+  </footer>
+</body>
+</html>

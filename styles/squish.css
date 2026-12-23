@@ -1,0 +1,4 @@
+.previews canvas { image-rendering: auto; }
+#stage { touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+#anim { height: auto; }
