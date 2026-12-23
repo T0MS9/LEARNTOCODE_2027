@@ -5,7 +5,7 @@
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `
-    <a class="header-logo" href="${new URL("index.html", root)}">
+    <a class="header-logo" href="${new URL("projects/LTCWebsites/hub.html", root)}">
       <img src="${new URL("images/LTCLogo.png", root)}" alt="Learn to Code, home">
     </a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light mode">

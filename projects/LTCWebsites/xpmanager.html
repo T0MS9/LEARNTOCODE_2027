@@ -18,15 +18,15 @@
   <main class="hero xp">
     <h1 class="page-title">XP Manager</h1>
     <section class="card status" aria-label="Your progress">
-      <div class="row"><strong id="level"></strong><span id="xpText"></span><span id="wallet"></span></div>
+      <div class="row"><strong id="level"></strong><span id="xpText"></span><span class="wallet" id="wallet" title="Reward wallet"></span></div>
       <div class="bar" id="bar" role="progressbar" aria-label="Level XP" aria-valuemin="0" aria-valuemax="100"><div class="ooze" id="ooze"></div></div>
-      <div class="row"><span id="streak"></span><span id="timer"></span></div>
+      <div class="row"><span class="badge" id="streak"></span><span class="pips" id="pips" aria-hidden="true"></span><span class="badge timer" id="timer"></span></div>
       <div class="row muted"><span id="lastTask"></span><span id="lastReward"></span></div>
     </section>
     <p id="warning" role="alert"></p>
     <div class="columns">
-      <section class="card"><h2>Tasks</h2><button type="button" id="addTask">Add task</button><ul id="tasks"></ul></section>
-      <section class="card"><h2>Rewards</h2><button type="button" id="addReward">Add reward</button><ul id="rewards"></ul></section>
+      <section class="card"><h2>Tasks</h2><div class="row"><button type="button" id="addTask">Add task</button><label>Sort by <select id="sort"><option value="added">Date added</option><option value="due">Deadline (soonest)</option><option value="xp">XP (highest)</option></select></label></div><ul id="tasks"></ul></section>
+      <section class="card"><h2>Rewards</h2><div class="row"><button type="button" id="addReward">Add reward</button><label>Sort by <select id="rewardSort"><option value="added">Date added</option><option value="xp">XP amount</option><option value="progress">Progress (closest)</option></select></label></div><ul id="rewards"></ul></section>
     </div>
     <details class="card"><summary>Task history</summary><ul id="history"></ul></details>
     <div class="row"><button type="button" id="backup">Download backup</button><label class="file">Restore backup <input type="file" id="restore" accept=".json"></label></div>
@@ -39,6 +39,9 @@
       <label class="for-reward">Motivation (why you want it) <textarea name="why" rows="2" maxlength="300"></textarea></label>
       <label class="for-task">Preset
         <select id="preset"><option value="">Custom</option><option value="300">Basic quest (300 XP)</option><option value="700">Medium quest (700 XP)</option><option value="1500">Epic quest (1500 XP)</option></select>
+      </label>
+      <label class="for-reward">Preset
+        <select id="rewardPreset"><option value="">Custom</option><option value="500">Small treat: snack or break (500 XP)</option><option value="1500">Gaming hour (1500 XP)</option><option value="4000">Free evening (4000 XP)</option><option value="10000">Big prize: new game or gear (10000 XP)</option></select>
       </label>
       <label>XP <input name="xp" type="number" min="1" max="1000000" required></label>
       <label class="for-task">Deadline (optional) <input name="due" type="date"></label>
