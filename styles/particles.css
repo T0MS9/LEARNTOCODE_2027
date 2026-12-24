@@ -1,0 +1,2 @@
+.previews #fx { width: auto; max-width: 100%; max-height: 60vh; aspect-ratio: auto; margin: 0 auto; cursor: crosshair; touch-action: none; image-rendering: auto; }
+.previews #sheet { image-rendering: auto; }
